@@ -109,6 +109,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between}
 .pk,.stage .pouch{cursor:pointer}
 .fhead{display:block;padding-bottom:clamp(36px,5vw,64px)}
 .fhead h2{font-size:clamp(56px,8.6vw,132px)}
+.fsub b{color:var(--orange)}
 .fhead h2 em{color:var(--orange);font-style:inherit}
 .fhead p{font-size:clamp(16px,1.4vw,19px);font-weight:500;color:#d8cbbb;margin:0;max-width:40ch}
 .cycle{margin:clamp(36px,5vw,64px) 0 clamp(36px,5vw,60px)}
@@ -134,7 +135,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between}
 .panel h3{font-size:clamp(50px,5.3vw,88px);position:relative;z-index:2;margin-top:6px}
 .panel .tag{margin:10px 0 0;font:italic 900 clamp(20px,2.1vw,30px)/1 var(--display);text-transform:uppercase;color:var(--black)}
 .f2 .tag{color:#f6c4ea}
-.prot{display:flex;align-items:flex-end;gap:10px;margin:clamp(20px,3vw,34px) 0 14px}
+.prot{display:flex;flex-direction:column;gap:12px;margin:clamp(20px,3vw,34px) 0 16px}
+.prot>div{display:flex;align-items:flex-end;gap:10px}
+.prot>div+div b{font-size:clamp(56px,6.4vw,100px)}
 .prot b{font:italic 900 clamp(76px,9vw,140px)/.78 var(--display)}
 .prot span{font:800 clamp(16px,1.6vw,22px)/1 var(--display);text-transform:uppercase;padding-bottom:6px}
 .prot sup{font-size:.6em}
@@ -199,6 +202,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between}
 .app::before{content:"";position:absolute;width:80vw;height:80vw;right:-30vw;top:25%;background:radial-gradient(closest-side,rgba(110,33,98,.5),transparent);z-index:-1}
 .app-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
 .app-head .included{margin:0}
+.does{list-style:none;padding:0;margin:clamp(36px,4vw,56px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.does li{border-top:3px solid var(--orange);padding-top:14px;font-size:15px;color:#cbbcab;line-height:1.4}
+.does li:nth-child(even){border-color:var(--plum-2)}
+.does b{display:block;font:italic 900 clamp(24px,2.2vw,32px)/.95 var(--display);text-transform:uppercase;color:var(--cream);margin-bottom:6px}
 .app h2{font-size:clamp(60px,10vw,150px)}
 .app h2 span{display:block}
 .app h2 span:last-child{color:var(--orange)}
@@ -267,6 +274,7 @@ footer .mark{font-size:24px;color:var(--cream)}
   .btn{min-height:58px;width:100%}
   .perks{gap:6px 16px;font-size:15px;margin-top:14px}
   .app-head,.final-grid{grid-template-columns:minmax(0,1fr)}
+  .does{grid-template-columns:1fr 1fr;gap:20px 16px}
   .phones{margin-inline:-16px;padding-inline:16px;justify-content:flex-start}
   .phones figure{flex-basis:62%}
   .phones figure:nth-child(even){transform:none}
@@ -347,7 +355,7 @@ footer .mark{font-size:24px;color:var(--cream)}
   <div class="wrap">
     <div class="fhead rv">
       <h2>Two formulas.<br><em>One cycle.</em></h2>
-      <p class="fsub">Your hormones change across the month. So does our nutrient focus.</p>
+      <p class="fsub">Your hormones rise and fall through the month, and many women feel it in their energy, appetite and mood. So each formula packs <b>20 vitamins &amp; minerals</b>, with the focus shifted to what matters in that half of your cycle.</p>
     </div>
   </div>
   <div class="panels">
@@ -358,7 +366,7 @@ footer .mark{font-size:24px;color:var(--cream)}
       <div class="txt rv">
         <span class="n">01</span><h3>Follicular</h3>
         <p class="tag">Restore. Replenish. Renew.</p>
-        <div class="prot"><b>25<sup>g</sup></b><span>Whey isolate<br>protein*</span></div>
+        <div class="prot"><div><b>25<sup>g</sup></b><span>Whey isolate<br>protein*</span></div><div><b>20</b><span>Vitamins &amp;<br>minerals</span></div></div>
         <p class="what"><b>Iron, vitamin C, folate &amp; B12.</b> Focused on replenishing after your period: red blood cells, energy and less tiredness.</p>
         <span class="phase">Period → Ovulation</span>
       </div>
@@ -370,7 +378,7 @@ footer .mark{font-size:24px;color:var(--cream)}
       <div class="txt rv">
         <span class="n">02</span><h3>Luteal</h3>
         <p class="tag">Balance. Nourish. Support.</p>
-        <div class="prot"><b>30<sup>g</sup></b><span>Whey isolate<br>protein*</span></div>
+        <div class="prot"><div><b>30<sup>g</sup></b><span>Whey isolate<br>protein*</span></div><div><b>20</b><span>Vitamins &amp;<br>minerals</span></div></div>
         <p class="what"><b>B6, magnesium, chromium &amp; zinc.</b> Focused on balance: hormonal activity, mental wellbeing and blood sugar.</p>
         <span class="phase">After ovulation → Next period</span>
       </div>
@@ -390,10 +398,16 @@ footer .mark{font-size:24px;color:var(--cream)}
         <p class="included">The CORRA app. <b>Included.</b></p>
       </div>
     </div>
+    <ul class="does">
+      <li><b>Tracks your cycle</b>Know your phase, every day</li>
+      <li><b>Tells you which formula</b>And when to switch</li>
+      <li><b>Spots your patterns</b>Energy, mood, hunger &amp; cravings</li>
+      <li><b>Gets you out there</b>Daily goals and challenges with friends</li>
+    </ul>
     <div class="phones" tabindex="0" aria-label="CORRA app screens">
-      <figure><div class="phone"><img src="assets/app-home.webp" alt="Cycle ring showing today's phase" loading="lazy"></div><figcaption>Your cycle<small>Your phase today, and which formula to take</small></figcaption></figure>
-      <figure><div class="phone"><img src="assets/app-insights.webp" alt="Energy across each cycle phase" loading="lazy"></div><figcaption>Your patterns<small>Energy, mood, hunger and cravings, phase by phase</small></figcaption></figure>
-      <figure><div class="phone"><img src="assets/app-feelalive.webp" alt="Feel Alive goals screen" loading="lazy"></div><figcaption>Your goals<small>Daily challenges that get you out there</small></figcaption></figure>
+      <figure><div class="phone"><img src="assets/app-home.webp" alt="Cycle ring showing today's phase" loading="lazy"></div><figcaption>Your cycle</figcaption></figure>
+      <figure><div class="phone"><img src="assets/app-insights.webp" alt="Energy across each cycle phase" loading="lazy"></div><figcaption>Your patterns</figcaption></figure>
+      <figure><div class="phone"><img src="assets/app-feelalive.webp" alt="Feel Alive goals screen" loading="lazy"></div><figcaption>Your goals</figcaption></figure>
     </div>
     <p class="proto">Screens from the working CORRA app prototype, shown with sample data.</p>
   </div>
