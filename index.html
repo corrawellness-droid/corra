@@ -41,7 +41,6 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between}
 .hero-grid>div:first-child{position:relative;z-index:4}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
 .badge{display:inline-flex;align-items:center;gap:10px;font:800 15px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--orange);margin:0 0 18px}
-.badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(242,107,29,.25)}
 .hero h1{font-size:clamp(54px,6.4vw,100px)}
 .hero h1 span{display:block}
 .hero h1 .hl{color:var(--orange)}
@@ -98,7 +97,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between}
 
 /* ===== FORMULAS ===== */
 .formulas-sec{background:var(--black);padding:clamp(70px,9vw,120px) 0 0;overflow:hidden}
-.fhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.fhead{display:block;padding-bottom:clamp(36px,5vw,64px)}
 .fhead h2{font-size:clamp(56px,8.6vw,132px)}
 .fhead h2 em{color:var(--orange);font-style:inherit}
 .fhead p{font-size:clamp(16px,1.4vw,19px);font-weight:500;color:#d8cbbb;margin:0;max-width:40ch}
@@ -189,6 +188,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between}
 .app{padding:clamp(80px,10vw,140px) 0;position:relative;overflow:hidden;isolation:isolate}
 .app::before{content:"";position:absolute;width:80vw;height:80vw;right:-30vw;top:25%;background:radial-gradient(closest-side,rgba(110,33,98,.5),transparent);z-index:-1}
 .app-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.app-head .included{margin:0}
 .app h2{font-size:clamp(60px,10vw,150px)}
 .app h2 span{display:block}
 .app h2 span:last-child{color:var(--orange)}
@@ -199,7 +199,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between}
 .feat li::before{content:"";flex:none;width:10px;height:10px;background:var(--orange);transform:skewX(-14deg)}
 .phones{display:flex;gap:clamp(14px,2vw,28px);margin-top:clamp(48px,6vw,80px);overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 4px 40px;scrollbar-width:none}
 .phones::-webkit-scrollbar{display:none}
-.phones figure{margin:0;flex:1 0 clamp(200px,18%,260px);scroll-snap-align:center}
+.phones{justify-content:center}
+.phones figure{margin:0;flex:0 0 clamp(200px,24%,300px);scroll-snap-align:center}
 .phones figure:nth-child(even){transform:translateY(40px)}
 .phones figcaption{margin-top:16px;font:italic 900 22px/1 var(--display);text-transform:uppercase;text-align:center}
 .phones figcaption small{display:block;font:500 13px/1.3 var(--body);text-transform:none;color:#a99a8a;margin-top:6px;font-style:normal}
@@ -222,12 +223,13 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between}
   background:radial-gradient(90% 70% at 85% 10%,#3e1435 0,var(--black) 65%)}
 .final .burst{position:absolute;width:min(620px,70vw);right:-10%;top:-8%;opacity:.55;z-index:-1}
 .final h2{font-size:clamp(56px,9vw,140px);max-width:12ch}
-.final-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:end;margin-top:36px}
+.final-grid{display:block;max-width:620px;margin-top:36px}
 .final .feat li{border-color:rgba(244,237,227,.2)}
 .final .btn{font-size:clamp(28px,3vw,38px);padding:0 34px}
 footer{padding:28px 0 34px;font-size:13px;color:#9c8c7c;border-top:1px solid #221e1c}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
 footer .mark{font-size:24px;color:var(--cream)}
+.foot-note{margin-top:14px;font-size:12px;color:#6f6257}
 
 /* ===== SUCCESS ===== */
 #boom{position:fixed;inset:0;z-index:50;pointer-events:none;width:100%;height:100%}
@@ -255,7 +257,7 @@ footer .mark{font-size:24px;color:var(--cream)}
   .btn{min-height:58px;width:100%}
   .perks{gap:6px 16px;font-size:15px;margin-top:14px}
   .app-head,.final-grid{grid-template-columns:minmax(0,1fr)}
-  .phones{margin-inline:-16px;padding-inline:16px}
+  .phones{margin-inline:-16px;padding-inline:16px;justify-content:flex-start}
   .phones figure{flex-basis:62%}
   .phones figure:nth-child(even){transform:none}
   .mosaic{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(120px,32vw,220px)}
@@ -296,7 +298,7 @@ footer .mark{font-size:24px;color:var(--cream)}
     <div>
       <p class="badge">Launching on Kickstarter · Q1 2027</p>
       <h1><span>Support your</span><span>hormones.</span><span class="hl">Feel your best.</span></h1>
-      <p class="lede">Two protein formulas designed around your menstrual cycle, combining high-quality protein with carefully selected vitamins and minerals to support your body throughout the month.</p>
+      <p class="lede">Two protein formulas. One for each half of your cycle.</p>
       <form class="signup" data-source="hero" novalidate>
         <div class="field">
           <input type="email" name="email" id="email-hero" placeholder="Your email address" autocomplete="email" inputmode="email" required aria-label="Email address">
@@ -307,7 +309,6 @@ footer .mark{font-size:24px;color:var(--cream)}
           <span>Yes, email me CORRA launch news and offers. Unsubscribe anytime. <a href="/privacy" target="_blank" rel="noopener">Privacy policy</a></span></label>
         <p class="msg" role="status" aria-live="polite"></p>
       </form>
-      <ul class="perks"><li>Be first to shop</li><li>Founding-member offers</li><li>Help choose our next flavours</li></ul>
     </div>
 
     <div class="stage" aria-label="CORRA Follicular and Luteal pouches with the CORRA app">
@@ -320,23 +321,16 @@ footer .mark{font-size:24px;color:var(--cream)}
   </div>
 </header>
 
-<div class="ticker" aria-hidden="true"><div><span>Hormone-first nutrition</span><span>Two formulas</span><span>One cycle</span><span>Whey isolate</span><span>0g added sugar</span><span>Vanilla or chocolate</span><span>Feel alive</span><span>Hormone-first nutrition</span><span>Two formulas</span><span>One cycle</span><span>Whey isolate</span><span>0g added sugar</span><span>Vanilla or chocolate</span><span>Feel alive</span></div></div>
 
 <!-- ============ FORMULAS ============ -->
 <section class="formulas-sec" id="formulas">
   <div class="wrap">
     <div class="fhead rv">
       <h2>Two formulas.<br><em>One cycle.</em></h2>
-      <p>Oestrogen and progesterone rise and fall across your cycle. Both formulas give broad, everyday nutritional support, each with a nutrient profile built around its half of the month.</p>
-    </div>
-    <div class="cycle rv" aria-label="Formula 01 from your period to ovulation, Formula 02 from ovulation to your next period">
-      <div class="cbar"><i class="c1">Formula 01 · Follicular</i><i class="c2">Formula 02 · Luteal</i></div>
-      <div class="cticks"><span>Period</span><span>Ovulation</span><span>Next period</span></div>
     </div>
   </div>
   <div class="panels">
     <article class="panel f1">
-      <span class="big" aria-hidden="true">01</span>
       <img class="comet" src="assets/comet-follicular.webp" alt="" loading="lazy">
       <img class="pburst" src="assets/burst-follicular.webp" alt="" loading="lazy">
       <img class="pk" src="assets/pouch-follicular.webp" alt="CORRA Follicular pouch" loading="lazy">
@@ -344,12 +338,10 @@ footer .mark{font-size:24px;color:var(--cream)}
         <span class="n">01</span><h3>Follicular</h3>
         <p class="tag">Replenish. Nourish. Fuel.</p>
         <div class="prot"><b>25<sup>g</sup></b><span>Whey isolate<br>protein*</span></div>
-        <ul class="plist"><li>Comprehensive vitamin &amp; mineral blend</li><li>Red blood cell formation</li><li>Cognitive function</li><li>Reduction of tiredness &amp; fatigue</li><li>Normal energy metabolism</li></ul>
         <span class="phase">Period → Ovulation</span>
       </div>
     </article>
     <article class="panel f2">
-      <span class="big" aria-hidden="true">02</span>
       <img class="comet" src="assets/comet-luteal.webp" alt="" loading="lazy">
       <img class="pburst" src="assets/burst-luteal.webp" alt="" loading="lazy">
       <img class="pk" src="assets/pouch-luteal.webp" alt="CORRA Luteal pouch" loading="lazy">
@@ -357,37 +349,12 @@ footer .mark{font-size:24px;color:var(--cream)}
         <span class="n">02</span><h3>Luteal</h3>
         <p class="tag">Nourish. Support. Sustain.</p>
         <div class="prot"><b>30<sup>g</sup></b><span>Whey isolate<br>protein*</span></div>
-        <ul class="plist"><li>Comprehensive vitamin &amp; mineral blend</li><li>Regulation of hormonal activity</li><li>Normal psychological function</li><li>Normal mental performance</li><li>Nervous system &amp; muscle function</li></ul>
         <span class="phase">After ovulation → Next period</span>
       </div>
     </article>
   </div>
 </section>
 
-<!-- ============ BENEFITS ============ -->
-<section class="more" aria-label="Nutritional support">
-  <img class="chunk ck1" src="assets/burst-luteal.webp" alt="" loading="lazy" style="width:clamp(160px,22vw,320px);opacity:.35">
-  <div class="wrap">
-    <h2 class="rv">More than protein.<em>Support from the inside out.</em></h2>
-    <ol class="bens rv"><li>Hormonal activity</li><li>Cognitive function</li><li>Mental performance</li><li>Reduction of tiredness &amp; fatigue</li><li>Hair, skin &amp; nails</li><li>Immune function</li><li>Thyroid function</li><li>Muscle growth &amp; maintenance</li><li>Energy metabolism</li><li>Bone health</li><li>Normal blood glucose levels</li><li>Nervous system function</li></ol>
-    <p class="note">The nutritional areas CORRA is being developed to support. Each will be linked to its nutrients once the formulations are final.</p>
-  </div>
-</section>
-
-<!-- ============ QUALITY ============ -->
-<section class="quality-sec" aria-label="Quality">
-  <img class="qburst" src="assets/burst-follicular.webp" alt="" loading="lazy">
-  <div class="wrap">
-    <div class="qhead">
-      <div class="rv"><h2>Quality.<em>No shortcuts.</em></h2>
-        <p class="qlede">A comprehensive daily nutrition product, not a protein powder with a handful of added vitamins.</p></div>
-      <div class="stamp" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#ring">No shortcuts • Quality first • No shortcuts • Quality first •</textPath></text></svg><span class="mk">corra<i>.</i></span></div>
-    </div>
-    <ol class="qlist rv"><li>Premium whey protein isolate</li><li>Carefully selected vitamin &amp; mineral forms</li><li>Active-form B vitamins</li><li>Chelated minerals</li><li>Developed with a consultant nutritionist</li></ol>
-  </div>
-</section>
-<ul class="stats" aria-label="Key details"><li><b>0g</b>Added sugar</li><li><b>2</b>Formulas, one cycle</li><li><b>2×500g</b>Pouches</li><li><b>2+</b>Flavours: vanilla &amp; chocolate, more coming</li></ul>
-<p class="provisional">*Planned protein per serving. Formulations, nutrients and flavours are still being finalised and will be confirmed at launch.</p>
 
 <!-- ============ APP ============ -->
 <section class="app" id="app">
@@ -396,21 +363,12 @@ footer .mark{font-size:24px;color:var(--cream)}
       <h2><span>Your cycle.</span><span>Your life.</span></h2>
       <div>
         <p class="included">The CORRA app. <b>Included.</b></p>
-        <ul class="feat">
-          <li>Track your menstrual cycle</li>
-          <li>Understand your symptom patterns</li>
-          <li>Know when to switch formulas</li>
-          <li>Track your nutrient intake</li>
-          <li>Chase your goals and challenges</li>
-        </ul>
       </div>
     </div>
     <div class="phones" tabindex="0" aria-label="CORRA app screens">
-      <figure><div class="phone"><img src="assets/app-home.webp" alt="Cycle ring showing today's phase" loading="lazy"></div><figcaption>Your cycle<small>Where you are, every day</small></figcaption></figure>
-      <figure><div class="phone"><img src="assets/app-insights.webp" alt="Energy across each cycle phase" loading="lazy"></div><figcaption>Your patterns<small>Energy, mood, hunger, cravings</small></figcaption></figure>
-      <figure><div class="phone"><img src="assets/app-home2.webp" alt="Today's formula and servings left" loading="lazy"></div><figcaption>Your formula<small>Know when to switch</small></figcaption></figure>
-      <figure><div class="phone"><img src="assets/app-feelalive.webp" alt="Feel Alive goals screen" loading="lazy"></div><figcaption>Your goals<small>Daily wins that add up</small></figcaption></figure>
-      <figure><div class="phone"><img src="assets/app-bets.webp" alt="Bets and the weekly CORRA challenge" loading="lazy"></div><figcaption>Your challenges<small>Bet on yourself, or your friends</small></figcaption></figure>
+      <figure><div class="phone"><img src="assets/app-home.webp" alt="Cycle ring showing today's phase" loading="lazy"></div><figcaption>Your cycle</figcaption></figure>
+      <figure><div class="phone"><img src="assets/app-insights.webp" alt="Energy across each cycle phase" loading="lazy"></div><figcaption>Your patterns</figcaption></figure>
+      <figure><div class="phone"><img src="assets/app-feelalive.webp" alt="Feel Alive goals screen" loading="lazy"></div><figcaption>Your goals</figcaption></figure>
     </div>
     <p class="proto">Screens from the working CORRA app prototype, shown with sample data.</p>
   </div>
@@ -437,12 +395,6 @@ footer .mark{font-size:24px;color:var(--cream)}
   <div class="wrap">
     <h2>Be part of CORRA from day one.</h2>
     <div class="final-grid">
-      <ul class="feat">
-        <li>Priority launch access</li>
-        <li>Founding-member offers</li>
-        <li>A say in our next flavours</li>
-        <li>Be part of the CORRA community</li>
-      </ul>
       <form class="signup" data-source="final" novalidate>
         <div class="field">
           <input type="email" name="email" id="email-final" placeholder="Your email address" autocomplete="email" inputmode="email" required aria-label="Email address">
@@ -456,7 +408,7 @@ footer .mark{font-size:24px;color:var(--cream)}
     </div>
   </div>
 </section>
-<footer><div class="wrap"><span class="mark">corra</span><span>Feel alive. · © 2026 CORRA · <a href="/privacy">Privacy policy</a></span></div></footer>
+<footer><div class="wrap"><span class="mark">corra</span><span>Feel alive. · © 2026 CORRA · <a href="/privacy">Privacy policy</a></span></div><p class="foot-note wrap">*Planned protein per serving. Formulations and flavours will be confirmed at launch.</p></footer>
 
 <!-- ============ SUCCESS ============ -->
 <canvas id="boom" aria-hidden="true"></canvas>
