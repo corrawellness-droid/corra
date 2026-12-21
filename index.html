@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CORRA — Get early access</title>
+<script>document.documentElement.classList.add("js")</script>
+<meta name="claude:search" content="Waitlist landing page for CORRA, a hormone-support protein made as two cycle-synced formulas with vitamins and minerals, plus a companion app. Visitors enter an email for early access; a powder explosion celebrates the signup. Bold black, cream, orange and plum sports-nutrition launch page with real pouches, app screens and adventure photos.">
+<meta name="description" content="Two protein formulas designed around your menstrual cycle. One app that connects it all. Get early access to CORRA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=Gelasio:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CORRA BRAND (from the packaging + app) ===== */
+:root{
+  --black:#0a0908; --cream:#f4ede3; --orange:#f26b1d; --orange-2:#ff7d30; --plum:#6e2162; --plum-2:#8e3480; --deep:#2a0b24;
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --body:Inter,system-ui,sans-serif;
+  --mark:Gelasio,Georgia,serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--cream);font:16px/1.5 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-style:italic;font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.005em;margin:0}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.mark{font:700 34px/1 var(--mark);letter-spacing:-.02em;text-decoration:none;text-transform:lowercase}
+.mark i{color:var(--orange);font-style:normal}
+
+/* ===== NAV ===== */
+nav{position:absolute;inset:0 0 auto;z-index:5;padding:18px 0}
+nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.nav-cta{font:800 15px/1 var(--display);text-transform:uppercase;letter-spacing:.05em;text-decoration:none;padding:12px 18px;border:2px solid var(--cream);border-radius:999px}
+.nav-cta:hover{background:var(--cream);color:var(--black)}
+
+/* ===== HERO ===== */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;padding:80px 0 32px;isolation:isolate;
+  background:radial-gradient(60% 70% at 75% 55%,#1d0f18 0,var(--black) 70%)}
+.hero-grid>div:first-child{position:relative;z-index:4}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:10px;font:800 15px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--orange);margin:0 0 18px}
+.badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(242,107,29,.25)}
+.hero h1{font-size:clamp(54px,6.4vw,100px)}
+.hero h1 span{display:block}
+.hero h1 .hl{color:var(--orange)}
+.lede{font-size:clamp(16px,1.35vw,19px);font-weight:500;max-width:44ch;margin:18px 0 22px;color:#e6dacb}
+
+/* ===== FORM ===== */
+.signup{display:grid;gap:12px;max-width:600px}
+.field{display:flex;background:var(--cream);border-radius:14px;padding:6px;box-shadow:0 18px 50px -20px rgba(242,107,29,.65)}
+.field input[type=email]{flex:1;border:0;background:transparent;font:500 18px/1 var(--body);color:var(--black);padding:0 16px;min-height:62px;outline:none}
+.field input::placeholder{color:#7d7064}
+.btn{border:0;cursor:pointer;background:var(--orange);color:#fff;font:italic 900 clamp(22px,2.1vw,28px)/1 var(--display);text-transform:uppercase;padding:0 26px;min-height:62px;border-radius:10px;white-space:nowrap;transition:transform .15s,background .15s}
+.btn:hover{background:var(--orange-2);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.7;cursor:progress}
+.field:focus-within{outline:3px solid var(--orange-2);outline-offset:3px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4;color:#c9bbab;cursor:pointer}
+.consent input{appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid currentColor;border-radius:6px;display:grid;place-content:center;cursor:pointer}
+.consent input:checked{background:var(--orange);border-color:var(--orange)}
+.consent input:checked::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+.consent input:focus-visible{outline:3px solid var(--orange-2);outline-offset:2px}
+.consent a{color:var(--cream);font-weight:700}
+.msg{min-height:20px;font-size:14px;font-weight:700;color:#ff9a6a;margin:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.perks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:0;list-style:none;font:800 clamp(16px,1.45vw,20px)/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em}
+.perks li{display:flex;align-items:center;gap:8px}
+.perks li::before{content:"";width:9px;height:9px;background:var(--orange);transform:skewX(-14deg)}
+
+/* ===== STAGE: real powder bursts + real pouches + real app ===== */
+.stage{position:relative;height:min(80svh,720px)}
+.stage>*{position:absolute}
+.burst{width:72%;opacity:.95;pointer-events:none}
+.b1{left:-14%;top:4%;transform:rotate(-12deg)}
+.b2{right:-14%;top:2%;transform:rotate(8deg) scaleX(-1)}
+.stage .pouch{width:38%;bottom:9%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.65))}
+.stage .p1{left:1%;transform:rotate(-9deg)}
+.stage .p2{right:1%;transform:rotate(8deg)}
+.stage .phone{width:33%;left:50%;bottom:4%;transform:translateX(-50%);z-index:3}
+@media (prefers-reduced-motion:no-preference){
+  .stage .burst{animation:breathe 7s ease-in-out infinite alternate}
+  .stage .b2{animation-delay:-3.5s}
+  @keyframes breathe{to{scale:1.06}}
+}
+
+/* Phone frame around real app screenshots */
+.phone{aspect-ratio:390/844;border-radius:13%/6%;background:#161413;padding:3%;box-shadow:0 0 0 2px #2c2826,0 40px 70px -20px rgba(0,0,0,.85)}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:10.5%/4.9%}
+
+/* ===== TICKER ===== */
+.ticker{background:var(--orange);color:var(--black);overflow:hidden;white-space:nowrap;border-block:3px solid var(--black);position:relative;z-index:2}
+.ticker div{display:inline-flex;gap:28px;padding:14px 0;animation:tick 26s linear infinite}
+.ticker span{font:italic 900 clamp(20px,2.2vw,30px)/1 var(--display);text-transform:uppercase;display:inline-flex;align-items:center;gap:28px}
+.ticker span::after{content:"";width:12px;height:12px;background:var(--black);transform:skewX(-14deg)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ===== FORMULAS ===== */
+.formulas-sec{background:var(--black);padding:clamp(70px,9vw,120px) 0 0;overflow:hidden}
+.fhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.fhead h2{font-size:clamp(56px,8.6vw,132px)}
+.fhead h2 em{color:var(--orange);font-style:inherit}
+.fhead p{font-size:clamp(16px,1.4vw,19px);font-weight:500;color:#d8cbbb;margin:0;max-width:40ch}
+.cycle{margin:clamp(36px,5vw,64px) 0 clamp(36px,5vw,60px)}
+.cbar{display:flex;height:clamp(46px,5vw,64px);border-radius:999px;overflow:hidden;background:#1d1a18}
+.cbar i{display:flex;align-items:center;padding:0 clamp(12px,2vw,24px);font:italic 900 clamp(15px,1.6vw,22px)/1 var(--display);text-transform:uppercase;white-space:nowrap;transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.cbar .c1{width:50%;background:var(--orange);color:#fff}
+.cbar .c2{width:50%;background:var(--plum);color:#fff;transition-delay:.25s}
+.js .cycle:not(.in) .cbar i{transform:scaleX(0)}
+.cticks{display:flex;justify-content:space-between;margin-top:10px;font:800 clamp(13px,1.2vw,16px)/1 var(--display);text-transform:uppercase;letter-spacing:.06em;color:#a99a8a}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.panel{position:relative;overflow:hidden;isolation:isolate;padding:clamp(36px,5vw,72px) clamp(20px,4vw,64px) clamp(36px,5vw,64px);min-height:clamp(560px,52vw,760px);color:#fff}
+.panel.f1{background:radial-gradient(120% 90% at 80% 20%,#ff8a3d 0,var(--orange) 45%,#c94d10 100%)}
+.panel.f2{background:radial-gradient(120% 90% at 80% 20%,#a2438f 0,var(--plum) 45%,#3f0f37 100%)}
+.panel .big{position:absolute;right:-2%;bottom:-6%;font:italic 900 clamp(220px,30vw,460px)/.8 var(--display);color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.22);z-index:-1;pointer-events:none}
+.panel .comet{position:absolute;top:6%;left:-20%;width:90%;opacity:.9;z-index:-1;pointer-events:none}
+.panel .pburst{position:absolute;right:-12%;top:14%;width:72%;z-index:-1;opacity:.9;mix-blend-mode:multiply;pointer-events:none}
+.f2 .pburst{mix-blend-mode:screen;opacity:.55}
+.panel .pk{position:absolute;right:3%;top:26%;width:34%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));transform:rotate(8deg)}
+.f2 .pk{transform:rotate(-7deg)}
+@media (prefers-reduced-motion:no-preference){.panel .pk{animation:bob 5s ease-in-out infinite alternate}.f2 .pk{animation-delay:-2.5s}@keyframes bob{to{translate:0 -16px}}}
+.panel .txt{position:relative;max-width:58%}
+.panel .n{font:italic 900 clamp(22px,2.4vw,32px)/1 var(--display);opacity:.85}
+.panel h3{font-size:clamp(50px,5.3vw,88px);position:relative;z-index:2;margin-top:6px}
+.panel .tag{margin:10px 0 0;font:italic 900 clamp(20px,2.1vw,30px)/1 var(--display);text-transform:uppercase;color:var(--black)}
+.f2 .tag{color:#f6c4ea}
+.prot{display:flex;align-items:flex-end;gap:10px;margin:clamp(20px,3vw,34px) 0 14px}
+.prot b{font:italic 900 clamp(76px,9vw,140px)/.78 var(--display)}
+.prot span{font:800 clamp(16px,1.6vw,22px)/1 var(--display);text-transform:uppercase;padding-bottom:6px}
+.prot sup{font-size:.6em}
+.plist{list-style:none;padding:0;margin:0;display:grid}
+.plist li{font:800 clamp(16px,1.5vw,21px)/1.1 var(--display);text-transform:uppercase;padding:8px 0;border-top:1.5px solid rgba(255,255,255,.35)}
+.phase{display:inline-block;margin-top:18px;background:var(--black);color:#fff;font:italic 900 clamp(17px,1.7vw,23px)/1 var(--display);text-transform:uppercase;padding:10px 16px;border-radius:999px}
+
+/* ===== FLAVOURS ===== */
+
+/* ===== BENEFITS WORD WALL ===== */
+.more{background:var(--cream);color:var(--black);padding:clamp(70px,9vw,130px) 0 clamp(60px,7vw,100px);position:relative;overflow:hidden;isolation:isolate}
+.more .chunk{position:absolute;width:clamp(120px,16vw,240px);z-index:-1;pointer-events:none}
+.more .ck1{right:3%;top:5%;transform:rotate(18deg)}
+.more .ck2{left:-3%;bottom:4%;transform:rotate(-20deg)}
+.more h2{font-size:clamp(50px,7.6vw,118px)}
+.more h2 em{color:var(--orange);font-style:inherit;display:block}
+.bens{list-style:none;padding:0;margin:clamp(34px,4vw,60px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,48px);counter-reset:b}
+.bens li{counter-increment:b;border-top:2px solid rgba(10,9,8,.14);padding:18px 0 22px;font:800 clamp(20px,1.9vw,28px)/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em;display:flex;gap:14px;align-items:baseline}
+.bens li::before{content:counter(b,decimal-leading-zero);font:italic 900 .8em/1 var(--display);color:var(--orange);min-width:1.6em}
+.bens li:nth-child(even)::before{color:var(--plum)}
+.note{font-size:13px;color:#6d5a4b;margin:26px 0 0;max-width:70ch}
+
+/* ===== QUALITY ===== */
+.quality-sec{background:var(--black);color:var(--cream);position:relative;overflow:hidden;isolation:isolate;padding:clamp(70px,9vw,130px) 0 clamp(60px,7vw,100px)}
+.quality-sec .qburst{position:absolute;right:-12%;top:-8%;width:clamp(420px,62vw,980px);opacity:.55;z-index:-1;pointer-events:none;filter:saturate(1.15)}
+.quality-sec::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 85% 20%,rgba(242,107,29,.22),transparent 70%)}
+.qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.quality-sec h2{font-size:clamp(58px,9vw,150px);line-height:.86}
+.quality-sec h2 em{color:var(--orange);font-style:inherit;display:block}
+.quality-sec .qlede{font-size:clamp(17px,1.5vw,21px);font-weight:500;color:#d8cbbb;max-width:40ch;margin:22px 0 0}
+.stamp{flex:none;width:clamp(120px,13vw,190px);aspect-ratio:1;position:relative;margin-top:8px}
+.stamp svg{width:100%;height:100%;fill:var(--cream);font:800 13.5px var(--display);letter-spacing:.22em;text-transform:uppercase}
+.stamp .mk{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(22px,2.4vw,34px)/1 "Gelasio",serif;color:var(--cream)}
+.stamp .mk i{color:var(--orange);font-style:normal}
+@media (prefers-reduced-motion:no-preference){.stamp svg{animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+.qlist{list-style:none;padding:0;margin:clamp(40px,5vw,70px) 0 0;counter-reset:q;border-top:1px solid rgba(244,237,227,.16)}
+.qlist li{counter-increment:q;position:relative;display:flex;align-items:center;gap:clamp(18px,3vw,48px);padding:clamp(14px,1.8vw,24px) 0;border-bottom:1px solid rgba(244,237,227,.16);font:italic 900 clamp(26px,3.6vw,58px)/1 var(--display);text-transform:uppercase;isolation:isolate;transition:color .35s,padding .35s}
+.qlist li::before{content:counter(q,decimal-leading-zero);flex:none;width:1.7em;font-size:1.25em;color:transparent;-webkit-text-stroke:1.5px var(--orange)}
+.qlist li::after{content:"";position:absolute;inset:0 -100vw;z-index:-1;background:var(--orange);transform:scaleY(0);transform-origin:bottom;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.qlist li:hover{color:var(--black);padding-left:14px}
+.qlist li:hover::before{-webkit-text-stroke-color:var(--black)}
+.qlist li:hover::after{transform:scaleY(1)}
+.qlist.rv li{opacity:0;transform:translateX(-40px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1),color .35s,padding .35s}
+.qlist.rv.in li{opacity:1;transform:none}
+.qlist.rv.in li:nth-child(2){transition-delay:.08s}.qlist.rv.in li:nth-child(3){transition-delay:.16s}.qlist.rv.in li:nth-child(4){transition-delay:.24s}.qlist.rv.in li:nth-child(5){transition-delay:.32s}
+.qlist li:nth-child(even){color:#fff}
+.stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--orange);color:var(--black)}
+.stats li{padding:clamp(22px,3vw,40px) clamp(16px,2.4vw,36px);border-right:2px solid rgba(10,9,8,.18);font:800 clamp(14px,1.2vw,17px)/1.15 var(--display);text-transform:uppercase;letter-spacing:.04em}
+.stats li:last-child{border-right:0}
+.stats b{display:block;text-transform:none;font:italic 900 clamp(48px,6vw,96px)/.85 var(--display);letter-spacing:-.01em;margin-bottom:8px}
+.stats li:nth-child(even) b{color:#fff}
+.provisional{text-align:center;font-size:13px;color:#8f8173;margin:0;padding:18px 16px 0;background:var(--black)}
+
+/* ===== SCROLL REVEAL ===== */
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+  .js .rv.in{opacity:1;transform:none}
+}
+
+/* ===== APP ===== */
+.app{padding:clamp(80px,10vw,140px) 0;position:relative;overflow:hidden;isolation:isolate}
+.app::before{content:"";position:absolute;width:80vw;height:80vw;right:-30vw;top:25%;background:radial-gradient(closest-side,rgba(110,33,98,.5),transparent);z-index:-1}
+.app-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.app h2{font-size:clamp(60px,10vw,150px)}
+.app h2 span{display:block}
+.app h2 span:last-child{color:var(--orange)}
+.included{font:italic 900 clamp(24px,2.8vw,40px)/1 var(--display);text-transform:uppercase;margin:0 0 18px}
+.included b{color:var(--orange);font-weight:inherit}
+.feat{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.feat li{font:800 clamp(19px,1.9vw,26px)/1.15 var(--display);text-transform:uppercase;padding:9px 0;border-bottom:1px solid #2f2826;display:flex;gap:14px;align-items:baseline}
+.feat li::before{content:"";flex:none;width:10px;height:10px;background:var(--orange);transform:skewX(-14deg)}
+.phones{display:flex;gap:clamp(14px,2vw,28px);margin-top:clamp(48px,6vw,80px);overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 4px 40px;scrollbar-width:none}
+.phones::-webkit-scrollbar{display:none}
+.phones figure{margin:0;flex:1 0 clamp(200px,18%,260px);scroll-snap-align:center}
+.phones figure:nth-child(even){transform:translateY(40px)}
+.phones figcaption{margin-top:16px;font:italic 900 22px/1 var(--display);text-transform:uppercase;text-align:center}
+.phones figcaption small{display:block;font:500 13px/1.3 var(--body);text-transform:none;color:#a99a8a;margin-top:6px;font-style:normal}
+.proto{font-size:13px;color:#8f8173;text-align:center;margin:12px 0 0}
+
+/* ===== FEEL ALIVE BAND (your photography) ===== */
+.alive{background:var(--plum);position:relative;overflow:hidden}
+.mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,250px);grid-auto-flow:dense;gap:4px}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic .tall{grid-row:span 2}
+.mosaic .wide{grid-column:span 2}
+.alive-title{padding:clamp(22px,3vw,40px) 0 clamp(26px,4vw,52px)}
+.mosaic .show-m{display:none}
+.alive-title p{margin:0;font:italic 900 clamp(64px,13vw,200px)/.82 var(--display);text-transform:uppercase;letter-spacing:-.01em}
+.alive-title p span{color:var(--orange)}
+.alive-title small{display:block;font:italic 800 clamp(18px,2vw,26px)/1 var(--display);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;color:#f1c6e4}
+
+/* ===== FINAL CTA ===== */
+.final{position:relative;padding:clamp(80px,10vw,140px) 0 clamp(50px,7vw,90px);overflow:hidden;isolation:isolate;
+  background:radial-gradient(90% 70% at 85% 10%,#3e1435 0,var(--black) 65%)}
+.final .burst{position:absolute;width:min(620px,70vw);right:-10%;top:-8%;opacity:.55;z-index:-1}
+.final h2{font-size:clamp(56px,9vw,140px);max-width:12ch}
+.final-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:end;margin-top:36px}
+.final .feat li{border-color:rgba(244,237,227,.2)}
+.final .btn{font-size:clamp(28px,3vw,38px);padding:0 34px}
+footer{padding:28px 0 34px;font-size:13px;color:#9c8c7c;border-top:1px solid #221e1c}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+footer .mark{font-size:24px;color:var(--cream)}
+
+/* ===== SUCCESS ===== */
+#boom{position:fixed;inset:0;z-index:50;pointer-events:none;width:100%;height:100%}
+.welcome{position:fixed;inset:0;z-index:49;display:grid;place-items:center;text-align:center;padding:24px;background:rgba(10,9,8,0);visibility:hidden;transition:background .9s ease .25s}
+.welcome.on{visibility:visible;background:rgba(10,9,8,.88)}
+.welcome h2{font-size:clamp(84px,17vw,230px);opacity:0;transform:scale(.92);transition:opacity .8s ease .9s,transform 1.2s cubic-bezier(.2,.8,.2,1) .9s}
+.welcome h2+p{font:italic 900 clamp(30px,5vw,64px)/1 var(--display);text-transform:uppercase;color:var(--orange);margin:14px 0 0;opacity:0;transition:opacity .8s ease 1.3s}
+.welcome.on h2{opacity:1;transform:none}.welcome.on h2+p{opacity:1}
+.welcome .close{margin-top:40px;opacity:0;transition:opacity .6s ease 2s;background:none;border:2px solid var(--cream);color:var(--cream);font:800 16px/1 var(--display);text-transform:uppercase;letter-spacing:.05em;border-radius:999px;padding:14px 24px;cursor:pointer;min-height:44px}
+.welcome.on .close{opacity:1}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:900px){
+  .hero{padding-top:66px;align-items:start;min-height:auto}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .hero{padding-top:78px}
+  .stage{order:-1;height:clamp(190px,30svh,340px);margin:0 -8px 16px}
+  .stage .burst{top:0;height:100%;object-fit:contain}
+  .stage .pouch{width:34%;bottom:6%}.stage .phone{width:29%;bottom:2%}
+  .badge{font-size:13px;margin-bottom:10px}
+  .hero h1{font-size:clamp(42px,11.4vw,80px)}
+  .lede{margin:10px 0 14px;font-size:15px;line-height:1.45}
+  .field{flex-direction:column;gap:6px}
+  .field input[type=email]{min-height:54px}
+  .btn{min-height:58px;width:100%}
+  .perks{gap:6px 16px;font-size:15px;margin-top:14px}
+  .app-head,.final-grid{grid-template-columns:minmax(0,1fr)}
+  .phones{margin-inline:-16px;padding-inline:16px}
+  .phones figure{flex-basis:62%}
+  .phones figure:nth-child(even){transform:none}
+  .mosaic{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(120px,32vw,220px)}
+  .mosaic .hide-m{display:none}
+  .fhead{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats li:nth-child(2){border-right:0}
+  .stats li:nth-child(-n+2){border-bottom:2px solid rgba(10,9,8,.18)}
+  .stamp{width:96px;margin-top:0}
+  .qhead{position:relative}
+  .qhead .stamp{position:absolute;right:0;top:-54px}
+  .quality-sec .qburst{right:-40%;top:-4%;width:120%;opacity:.45}
+  .qlist li{font-size:clamp(22px,6.6vw,34px);gap:14px}
+  .panels{grid-template-columns:minmax(0,1fr)}
+  .bens{grid-template-columns:minmax(0,1fr)}
+  .bens li{padding:13px 0 14px;font-size:20px}
+  .panel{min-height:0}
+  .panel .txt{max-width:64%}
+  .panel .pk{width:40%;top:12%;right:-2%}
+  .panel .pburst{width:90%;right:-30%;top:4%}
+  .cbar i{font-size:13px;padding:0 10px}
+  .mosaic .show-m{display:block}
+}
+@media (max-width:420px){.nav-cta{padding:10px 14px;font-size:13px}.mark{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="mark" href="#top" aria-label="CORRA home">corra<i>.</i></a>
+  <a class="nav-cta" href="#join">Early access</a>
+</div></nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="badge">Launching on Kickstarter · Q1 2027</p>
+      <h1><span>Support your</span><span>hormones.</span><span class="hl">Feel your best.</span></h1>
+      <p class="lede">Two protein formulas designed around your menstrual cycle, combining high-quality protein with carefully selected vitamins and minerals to support your body throughout the month.</p>
+      <form class="signup" data-source="hero" novalidate>
+        <div class="field">
+          <input type="email" name="email" id="email-hero" placeholder="Your email address" autocomplete="email" inputmode="email" required aria-label="Email address">
+          <button class="btn" type="submit">Get early access →</button>
+        </div>
+        <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="consent"><input type="checkbox" name="consent" id="consent-hero" required>
+          <span>Yes, email me CORRA launch news and offers. Unsubscribe anytime. <a href="/privacy" target="_blank" rel="noopener">Privacy policy</a></span></label>
+        <p class="msg" role="status" aria-live="polite"></p>
+      </form>
+      <ul class="perks"><li>Be first to shop</li><li>Founding-member offers</li><li>Help choose our next flavours</li></ul>
+    </div>
+
+    <div class="stage" aria-label="CORRA Follicular and Luteal pouches with the CORRA app">
+      <img class="burst b1" src="assets/burst-follicular.webp" alt="">
+      <img class="burst b2" src="assets/burst-luteal.webp" alt="">
+      <img class="pouch p1" src="assets/pouch-follicular.webp" alt="CORRA Follicular protein pouch">
+      <img class="pouch p2" src="assets/pouch-luteal.webp" alt="CORRA Luteal protein pouch">
+      <div class="phone"><img src="assets/app-home.webp" alt="CORRA app home screen showing day 7 of the cycle"></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div><span>Hormone-first nutrition</span><span>Two formulas</span><span>One cycle</span><span>Whey isolate</span><span>0g added sugar</span><span>Vanilla or chocolate</span><span>Feel alive</span><span>Hormone-first nutrition</span><span>Two formulas</span><span>One cycle</span><span>Whey isolate</span><span>0g added sugar</span><span>Vanilla or chocolate</span><span>Feel alive</span></div></div>
+
+<!-- ============ FORMULAS ============ -->
+<section class="formulas-sec" id="formulas">
+  <div class="wrap">
+    <div class="fhead rv">
+      <h2>Two formulas.<br><em>One cycle.</em></h2>
+      <p>Oestrogen and progesterone rise and fall across your cycle. Both formulas give broad, everyday nutritional support, each with a nutrient profile built around its half of the month.</p>
+    </div>
+    <div class="cycle rv" aria-label="Formula 01 from your period to ovulation, Formula 02 from ovulation to your next period">
+      <div class="cbar"><i class="c1">Formula 01 · Follicular</i><i class="c2">Formula 02 · Luteal</i></div>
+      <div class="cticks"><span>Period</span><span>Ovulation</span><span>Next period</span></div>
+    </div>
+  </div>
+  <div class="panels">
+    <article class="panel f1">
+      <span class="big" aria-hidden="true">01</span>
+      <img class="comet" src="assets/comet-follicular.webp" alt="" loading="lazy">
+      <img class="pburst" src="assets/burst-follicular.webp" alt="" loading="lazy">
+      <img class="pk" src="assets/pouch-follicular.webp" alt="CORRA Follicular pouch" loading="lazy">
+      <div class="txt rv">
+        <span class="n">01</span><h3>Follicular</h3>
+        <p class="tag">Replenish. Nourish. Fuel.</p>
+        <div class="prot"><b>25<sup>g</sup></b><span>Whey isolate<br>protein*</span></div>
+        <ul class="plist"><li>Comprehensive vitamin &amp; mineral blend</li><li>Red blood cell formation</li><li>Cognitive function</li><li>Reduction of tiredness &amp; fatigue</li><li>Normal energy metabolism</li></ul>
+        <span class="phase">Period → Ovulation</span>
+      </div>
+    </article>
+    <article class="panel f2">
+      <span class="big" aria-hidden="true">02</span>
+      <img class="comet" src="assets/comet-luteal.webp" alt="" loading="lazy">
+      <img class="pburst" src="assets/burst-luteal.webp" alt="" loading="lazy">
+      <img class="pk" src="assets/pouch-luteal.webp" alt="CORRA Luteal pouch" loading="lazy">
+      <div class="txt rv">
+        <span class="n">02</span><h3>Luteal</h3>
+        <p class="tag">Nourish. Support. Sustain.</p>
+        <div class="prot"><b>30<sup>g</sup></b><span>Whey isolate<br>protein*</span></div>
+        <ul class="plist"><li>Comprehensive vitamin &amp; mineral blend</li><li>Regulation of hormonal activity</li><li>Normal psychological function</li><li>Normal mental performance</li><li>Nervous system &amp; muscle function</li></ul>
+        <span class="phase">After ovulation → Next period</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ BENEFITS ============ -->
+<section class="more" aria-label="Nutritional support">
+  <img class="chunk ck1" src="assets/burst-luteal.webp" alt="" loading="lazy" style="width:clamp(160px,22vw,320px);opacity:.35">
+  <div class="wrap">
+    <h2 class="rv">More than protein.<em>Support from the inside out.</em></h2>
+    <ol class="bens rv"><li>Hormonal activity</li><li>Cognitive function</li><li>Mental performance</li><li>Reduction of tiredness &amp; fatigue</li><li>Hair, skin &amp; nails</li><li>Immune function</li><li>Thyroid function</li><li>Muscle growth &amp; maintenance</li><li>Energy metabolism</li><li>Bone health</li><li>Normal blood glucose levels</li><li>Nervous system function</li></ol>
+    <p class="note">The nutritional areas CORRA is being developed to support. Each will be linked to its nutrients once the formulations are final.</p>
+  </div>
+</section>
+
+<!-- ============ QUALITY ============ -->
+<section class="quality-sec" aria-label="Quality">
+  <img class="qburst" src="assets/burst-follicular.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="qhead">
+      <div class="rv"><h2>Quality.<em>No shortcuts.</em></h2>
+        <p class="qlede">A comprehensive daily nutrition product, not a protein powder with a handful of added vitamins.</p></div>
+      <div class="stamp" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#ring">No shortcuts • Quality first • No shortcuts • Quality first •</textPath></text></svg><span class="mk">corra<i>.</i></span></div>
+    </div>
+    <ol class="qlist rv"><li>Premium whey protein isolate</li><li>Carefully selected vitamin &amp; mineral forms</li><li>Active-form B vitamins</li><li>Chelated minerals</li><li>Developed with a consultant nutritionist</li></ol>
+  </div>
+</section>
+<ul class="stats" aria-label="Key details"><li><b>0g</b>Added sugar</li><li><b>2</b>Formulas, one cycle</li><li><b>2×500g</b>Pouches</li><li><b>2+</b>Flavours: vanilla &amp; chocolate, more coming</li></ul>
+<p class="provisional">*Planned protein per serving. Formulations, nutrients and flavours are still being finalised and will be confirmed at launch.</p>
+
+<!-- ============ APP ============ -->
+<section class="app" id="app">
+  <div class="wrap">
+    <div class="app-head">
+      <h2><span>Your cycle.</span><span>Your life.</span></h2>
+      <div>
+        <p class="included">The CORRA app. <b>Included.</b></p>
+        <ul class="feat">
+          <li>Track your menstrual cycle</li>
+          <li>Understand your symptom patterns</li>
+          <li>Know when to switch formulas</li>
+          <li>Track your nutrient intake</li>
+          <li>Chase your goals and challenges</li>
+        </ul>
+      </div>
+    </div>
+    <div class="phones" tabindex="0" aria-label="CORRA app screens">
+      <figure><div class="phone"><img src="assets/app-home.webp" alt="Cycle ring showing today's phase" loading="lazy"></div><figcaption>Your cycle<small>Where you are, every day</small></figcaption></figure>
+      <figure><div class="phone"><img src="assets/app-insights.webp" alt="Energy across each cycle phase" loading="lazy"></div><figcaption>Your patterns<small>Energy, mood, hunger, cravings</small></figcaption></figure>
+      <figure><div class="phone"><img src="assets/app-home2.webp" alt="Today's formula and servings left" loading="lazy"></div><figcaption>Your formula<small>Know when to switch</small></figcaption></figure>
+      <figure><div class="phone"><img src="assets/app-feelalive.webp" alt="Feel Alive goals screen" loading="lazy"></div><figcaption>Your goals<small>Daily wins that add up</small></figcaption></figure>
+      <figure><div class="phone"><img src="assets/app-bets.webp" alt="Bets and the weekly CORRA challenge" loading="lazy"></div><figcaption>Your challenges<small>Bet on yourself, or your friends</small></figcaption></figure>
+    </div>
+    <p class="proto">Screens from the working CORRA app prototype, shown with sample data.</p>
+  </div>
+</section>
+
+<!-- ============ FEEL ALIVE (your photography) ============ -->
+<section class="alive" aria-label="Feel alive">
+  <div class="mosaic">
+    <img class="tall" src="assets/powder-1.webp" alt="Laughing through a cloud of protein powder" loading="lazy">
+    <img class="wide" src="assets/photo-dunes.webp" alt="A group on a desert dune at sunset" loading="lazy">
+    <img src="assets/photo-mountain-adventure.webp" alt="Climbing a via ferrata above a green valley" loading="lazy">
+    <img class="tall" src="assets/powder-2.webp" alt="Hit by a burst of protein powder" loading="lazy">
+    <img class="tall hide-m" src="assets/photo-canoe.webp" alt="Arms wide in a canoe on a jungle river" loading="lazy">
+    <img src="assets/photo-snow-jump.webp" alt="Jumping on a snowy hilltop" loading="lazy">
+    <img class="wide hide-m" src="assets/photo-lisbon-jump.webp" alt="Mid-jump in a city square" loading="lazy">
+    <img class="show-m" src="assets/photo-desert-portrait.webp" alt="Sunset over desert ridges" loading="lazy">
+  </div>
+  <div class="alive-title"><div class="wrap"><small>Say yes more.</small><p>Feel <span>alive.</span></p></div></div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final" id="join">
+  <img class="burst" src="assets/burst-follicular.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <h2>Be part of CORRA from day one.</h2>
+    <div class="final-grid">
+      <ul class="feat">
+        <li>Priority launch access</li>
+        <li>Founding-member offers</li>
+        <li>A say in our next flavours</li>
+        <li>Be part of the CORRA community</li>
+      </ul>
+      <form class="signup" data-source="final" novalidate>
+        <div class="field">
+          <input type="email" name="email" id="email-final" placeholder="Your email address" autocomplete="email" inputmode="email" required aria-label="Email address">
+          <button class="btn" type="submit">I’m in →</button>
+        </div>
+        <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="consent"><input type="checkbox" name="consent" id="consent-final" required>
+          <span>Yes, email me CORRA launch news and offers. Unsubscribe anytime. <a href="/privacy" target="_blank" rel="noopener">Privacy policy</a></span></label>
+        <p class="msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span class="mark">corra</span><span>Feel alive. · © 2026 CORRA · <a href="/privacy">Privacy policy</a></span></div></footer>
+
+<!-- ============ SUCCESS ============ -->
+<canvas id="boom" aria-hidden="true"></canvas>
+<div class="welcome" role="dialog" aria-modal="true" aria-labelledby="w-title">
+  <div><h2 id="w-title">You’re in.</h2><p>Welcome to CORRA.</p><button class="close" type="button">Back to the page</button></div>
+</div>
+
+<script>
+{
+/* =====================================================================
+   WAITLIST CONFIG: both forms post here.
+   Set ENDPOINT to your list's URL (Klaviyo / Mailchimp / ConvertKit
+   form endpoint, or your own API). It receives JSON:
+     { email, consent:true, source:"hero"|"final", page, ts }
+   and must answer 2xx for the success explosion to play.
+   Empty = DEMO mode (nothing is sent anywhere).
+   ===================================================================== */
+/* KIT: paste your Kit form ID (the number in your form's embed code,
+   e.g. action="https://app.kit.com/forms/1234567/subscriptions") */
+const WAITLIST = { KIT_FORM_ID: "", ENDPOINT: "", DEMO_WHEN_EMPTY: true };
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const TONES = ["#f26b1d","#f58a45","#d9561a","#f7b37e","#6e2162","#8e3480","#4e1545","#c27bb4","#efe2cf","#f6d9b8"];
+const pick = a => a[Math.random()*a.length|0];
+const rnd = (a,b) => a + Math.random()*(b-a);
+const hexA = (h,a) => { const n=parseInt(h.slice(1),16); return `rgba(${n>>16},${n>>8&255},${n&255},${a})`; };
+function puff(ctx,x,y,r,col,a){
+  const g = ctx.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,hexA(col,a)); g.addColorStop(.45,hexA(col,a*.55)); g.addColorStop(1,hexA(col,0));
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill();
+}
+
+/* Success: a full-screen powder burst from the button */
+const boom = document.getElementById("boom");
+function explode(ox,oy,done){
+  if(reduce){ done(); return; }
+  const dpr = Math.min(devicePixelRatio||1,2), W = innerWidth, H = innerHeight;
+  boom.width = W*dpr; boom.height = H*dpr;
+  const ctx = boom.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0);
+  const P = [], C = [], big = Math.hypot(W,H);
+  for(let i=0;i<2200;i++){ const a=rnd(0,Math.PI*2), v=Math.pow(Math.random(),.5)*big*rnd(.9,1.9);
+    P.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-rnd(0,big*.3),s:rnd(.6,3.2),c:pick(TONES),a:rnd(.5,1)}); }
+  for(let i=0;i<160;i++){ const a=rnd(0,Math.PI*2), v=Math.pow(Math.random(),.7)*big*.75;
+    C.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-rnd(0,120),r:rnd(20,60),gr:rnd(140,420),c:pick(TONES),a:rnd(.08,.2)}); }
+  const t0 = performance.now(); let last = t0, fired = false;
+  (function f(now){
+    const dt = Math.min((now-last)/1000,.033), t = (now-t0)/1000; last = now;
+    ctx.clearRect(0,0,W,H);
+    const fade = Math.max(0,1-Math.max(0,t-1.4)/1.6);
+    for(const c of C){ c.vx*=Math.pow(.12,dt); c.vy*=Math.pow(.12,dt); c.vy+=14*dt; c.x+=c.vx*dt; c.y+=c.vy*dt; c.r+=c.gr*dt; c.gr*=Math.pow(.4,dt);
+      puff(ctx,c.x,c.y,c.r,c.c,c.a*fade); }
+    ctx.lineCap = "round";
+    for(const p of P){ p.vx*=Math.pow(.06,dt); p.vy*=Math.pow(.06,dt); p.vy+=260*dt; p.x+=p.vx*dt; p.y+=p.vy*dt;
+      ctx.strokeStyle = hexA(p.c,p.a*fade); ctx.lineWidth = p.s;
+      ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p.x-p.vx*.012, p.y-p.vy*.012+.01); ctx.stroke(); }
+    if(!fired && t>.35){ fired = true; done(); }
+    if(t<3.1) requestAnimationFrame(f); else ctx.clearRect(0,0,W,H);
+  })(t0);
+}
+
+/* Waitlist forms */
+/* Scroll reveal */
+const rvs = document.querySelectorAll(".rv,.cycle");
+if("IntersectionObserver" in window){
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{threshold:.15});
+  rvs.forEach(el=>io.observe(el));
+} else rvs.forEach(el=>el.classList.add("in"));
+
+const RX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const welcome = document.querySelector(".welcome"), closeBtn = welcome.querySelector(".close");
+closeBtn.onclick = () => welcome.classList.remove("on");
+addEventListener("keydown", e => { if(e.key==="Escape") welcome.classList.remove("on"); });
+
+async function join(email, source){
+  if(WAITLIST.KIT_FORM_ID){
+    const fd = new URLSearchParams({email_address:email});
+    const res = await fetch("https://app.kit.com/forms/"+encodeURIComponent(WAITLIST.KIT_FORM_ID)+"/subscriptions",
+      {method:"POST",headers:{"Accept":"application/json"},body:fd});
+    let data={}; try{ data = await res.json(); }catch(_){}
+    if(!res.ok || (data.status && data.status!=="success")) throw new Error("Something went wrong. Please try again.");
+    return;
+  }
+  if(!WAITLIST.ENDPOINT){
+    if(!WAITLIST.DEMO_WHEN_EMPTY) throw new Error("Signup isn’t live yet. Please try again soon.");
+    console.warn("[CORRA] DEMO MODE: set WAITLIST.ENDPOINT to collect real signups. Nothing was sent.");
+    await new Promise(r=>setTimeout(r,600)); return;
+  }
+  const res = await fetch(WAITLIST.ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({email,consent:true,source,page:location.href,ts:new Date().toISOString()})});
+  if(!res.ok) throw new Error("Something went wrong. Please try again.");
+}
+
+document.querySelectorAll("form.signup").forEach(form => {
+  const btn = form.querySelector(".btn"), msg = form.querySelector(".msg"), label = btn.textContent;
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); msg.textContent = "";
+    if(form.company.value) return;
+    const email = form.email.value.trim().toLowerCase();
+    if(!RX.test(email)){ msg.textContent = "Enter a valid email address."; form.email.focus(); return; }
+    if(!form.consent.checked){ msg.textContent = "Tick the box so we can email you at launch."; form.consent.focus(); return; }
+    btn.disabled = true; btn.textContent = "Joining…";
+    try{
+      await join(email, form.dataset.source);
+      const r = btn.getBoundingClientRect();
+      document.querySelectorAll("form.signup").forEach(f => f.reset());
+      explode(r.left+r.width/2, r.top+r.height/2, () => { welcome.classList.add("on"); closeBtn.focus({preventScroll:true}); });
+    }catch(err){ msg.textContent = err.message || "Something went wrong. Please try again."; }
+    finally{ btn.disabled = false; btn.textContent = label; }
+  });
+});
+}
+</script>
+</body>
+</html>
