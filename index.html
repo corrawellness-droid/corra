@@ -536,6 +536,12 @@ async function join(email, source){
     const res = await fetch("https://app.kit.com/forms/"+encodeURIComponent(WAITLIST.KIT_FORM_ID)+"/subscriptions",
       {method:"POST",headers:{"Accept":"application/json"},body:fd});
     let data={}; try{ data = await res.json(); }catch(_){}
+    /* Kit's bot guard: send the visitor to Kit's quick security check, which completes the signup */
+    if(data.status==="quarantined" && data.url){
+      document.querySelectorAll("form.signup .msg").forEach(m=>m.textContent="One quick security check to finish signing up…");
+      setTimeout(()=>{ location.href = data.url; }, 900);
+      return new Promise(()=>{});
+    }
     if(!res.ok || (data.status && data.status!=="success")) throw new Error("Something went wrong. Please try again.");
     return;
   }
