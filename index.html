@@ -460,16 +460,13 @@ footer .mark{font-size:24px;color:var(--cream)}
 <script>
 {
 /* =====================================================================
-   WAITLIST CONFIG: both forms post here.
-   Set ENDPOINT to your list's URL (Klaviyo / Mailchimp / ConvertKit
-   form endpoint, or your own API). It receives JSON:
-     { email, consent:true, source:"hero"|"final", page, ts }
-   and must answer 2xx for the success explosion to play.
-   Empty = DEMO mode (nothing is sent anywhere).
+   WAITLIST: both forms post to the Brevo form "Corra", which adds people
+   to the "CORRA waitlist" list. This is the form's public link from
+   Brevo > Marketing > Forms > Corra > Share. It is not a secret.
+   Once Brevo accepts the sign-up, the powder bursts and the visitor goes
+   to confirmed.html in the same tab.
    ===================================================================== */
-/* KIT: paste your Kit form ID (the number in your form's embed code,
-   e.g. action="https://app.kit.com/forms/1234567/subscriptions") */
-const WAITLIST = { KIT_FORM_ID: "10366743", ENDPOINT: "", DEMO_WHEN_EMPTY: true };
+const WAITLIST = { BREVO_FORM: "https://c607852f.sibforms.com/serve/MUIFABjK88j-Ggs9JegWoZznznHrhOyLECWgBJo0wwUOOuxVsqdyqhNrNhAcL1oxWiQJeFyPgiXlk-ZyGiMAXVM_6n98L_NZOsSRqUw8okElMENRbfTLxBO9QMUBwISTCnmPDH6y0Ky2aX3KevlRFvDleh6ZDKe4xiiXhA_D3NzDpdMtu6jdbE4X6JFMe_VyWGvsb21ELasIIFcTNA==", CONFIRMED: "confirmed.html" };
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TONES = ["#f26b1d","#f58a45","#d9561a","#f7b37e","#6e2162","#8e3480","#4e1545","#c27bb4","#efe2cf","#f6d9b8"];
@@ -571,29 +568,15 @@ const welcome = document.querySelector(".welcome"), closeBtn = welcome.querySele
 closeBtn.onclick = () => welcome.classList.remove("on");
 addEventListener("keydown", e => { if(e.key==="Escape") welcome.classList.remove("on"); });
 
-async function join(email, source){
-  if(WAITLIST.KIT_FORM_ID){
-    const fd = new URLSearchParams({email_address:email});
-    const res = await fetch("https://app.kit.com/forms/"+encodeURIComponent(WAITLIST.KIT_FORM_ID)+"/subscriptions",
-      {method:"POST",headers:{"Accept":"application/json"},body:fd});
-    let data={}; try{ data = await res.json(); }catch(_){}
-    /* Kit's bot guard: send the visitor to Kit's quick security check, which completes the signup */
-    if(data.status==="quarantined" && data.url){
-      document.querySelectorAll("form.signup .msg").forEach(m=>m.textContent="One quick security check to finish signing up…");
-      setTimeout(()=>{ location.href = data.url; }, 900);
-      return new Promise(()=>{});
-    }
-    if(!res.ok || (data.status && data.status!=="success")) throw new Error("Something went wrong. Please try again.");
-    return;
-  }
-  if(!WAITLIST.ENDPOINT){
-    if(!WAITLIST.DEMO_WHEN_EMPTY) throw new Error("Signup isn’t live yet. Please try again soon.");
-    console.warn("[CORRA] DEMO MODE: set WAITLIST.ENDPOINT to collect real signups. Nothing was sent.");
-    await new Promise(r=>setTimeout(r,600)); return;
-  }
-  const res = await fetch(WAITLIST.ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
-    body:JSON.stringify({email,consent:true,source,page:location.href,ts:new Date().toISOString()})});
-  if(!res.ok) throw new Error("Something went wrong. Please try again.");
+async function join(email){
+  /* EMAIL, email_address_check (Brevo's empty spam trap) and locale are Brevo's own field names */
+  const fd = new FormData();
+  fd.append("EMAIL", email); fd.append("email_address_check", ""); fd.append("locale", "en");
+  let res;
+  try{ res = await fetch(WAITLIST.BREVO_FORM+"?isAjax=1",{method:"POST",body:fd}); }
+  catch(_){ throw new Error("We couldn’t sign you up just now. Check your connection and try again."); }
+  let data={}; try{ data = await res.json(); }catch(_){}
+  if(!res.ok || data.success!==true) throw new Error("Something went wrong. Please check your email address and try again.");
 }
 
 document.querySelectorAll("form.signup").forEach(form => {
@@ -606,10 +589,10 @@ document.querySelectorAll("form.signup").forEach(form => {
     if(!form.consent.checked){ msg.textContent = "Tick the box so we can email you at launch."; form.consent.focus(); return; }
     btn.disabled = true; btn.textContent = "Joining…";
     try{
-      await join(email, form.dataset.source);
+      await join(email);
       const r = btn.getBoundingClientRect();
       document.querySelectorAll("form.signup").forEach(f => f.reset());
-      explode(r.left+r.width/2, r.top+r.height/2, () => { welcome.classList.add("on"); closeBtn.focus({preventScroll:true}); });
+      explode(r.left+r.width/2, r.top+r.height/2, () => { setTimeout(() => { location.href = WAITLIST.CONFIRMED; }, reduce ? 0 : 650); });
     }catch(err){ msg.textContent = err.message || "Something went wrong. Please try again."; }
     finally{ btn.disabled = false; btn.textContent = label; }
   });
