@@ -309,6 +309,19 @@ footer .mark{font-size:24px;color:var(--cream)}
 }
 @media (max-width:420px){.nav-cta{padding:10px 14px;font-size:13px}.mark{font-size:28px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* ===== EMILY & KUSH ===== */
+.formulas-sec{padding-top:0}
+.us{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--cream);color:var(--black)}
+.us img{width:100%;object-fit:cover}
+.us-pair{grid-column:1/-1;height:auto;aspect-ratio:1200/669}
+.us-china{height:auto;aspect-ratio:4/5;object-position:50% 60%}
+.us-name{margin:0;align-self:end;padding:16px;font:italic 900 clamp(44px,12.5vw,64px)/.88 var(--display);text-transform:uppercase}
+@media (min-width:901px){
+  .us{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;height:min(52vw,720px)}
+  .us-pair{grid-column:1;grid-row:1/3;height:100%;aspect-ratio:auto;object-position:50% 40%}
+  .us-china{height:100%;aspect-ratio:auto;min-height:0;object-position:50% 70%}
+  .us-name{font-size:clamp(48px,5vw,80px);padding:26px 28px 24px}
+}
 </style>
 </head>
 <body>
@@ -350,11 +363,10 @@ footer .mark{font-size:24px;color:var(--cream)}
 
 <!-- ============ FORMULAS ============ -->
 <section class="formulas-sec" id="formulas">
-  <div class="wrap">
-    <div class="fhead rv">
-      <h2>Two formulas.<br><em>One cycle.</em></h2>
-      <p class="fsub">Your hormones rise and fall through the month, and many women feel it in their energy, appetite and mood. So each formula packs <b>20 vitamins &amp; minerals</b>, with the focus shifted to what matters in that half of your cycle.</p>
-    </div>
+  <div class="us">
+    <img class="us-pair" src="assets/emily-kush-pouches.webp" alt="Emily and Kush holding the two CORRA pouches" width="1200" height="669">
+    <img class="us-china" src="assets/emily-kush-china.webp" alt="Emily and Kush play-fighting at a mountain summit in China" width="742" height="940">
+    <p class="us-name">We’re Emily &amp; Kush.</p>
   </div>
   <div class="panels">
     <article class="panel f1">
