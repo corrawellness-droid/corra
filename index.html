@@ -33,6 +33,9 @@ h1,h2,h3{font-family:var(--display);font-style:italic;font-weight:900;text-trans
 nav{position:absolute;inset:0 0 auto;z-index:5;padding:18px 0}
 nav .wrap{display:flex;align-items:center;justify-content:space-between}
 .nav-cta{font:800 15px/1 var(--display);text-transform:uppercase;letter-spacing:.05em;text-decoration:none;padding:12px 18px;border:2px solid var(--cream);border-radius:999px}
+.nav-links{display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
+.nav-links>a:not(.nav-cta){font:800 15px/1 var(--display);text-transform:uppercase;letter-spacing:.05em;text-decoration:none;padding:14px 0}
+.nav-links>a:not(.nav-cta):hover{color:var(--orange)}
 .nav-cta:hover{background:var(--cream);color:var(--black)}
 
 /* ===== HERO ===== */
@@ -308,7 +311,7 @@ footer .mark{font-size:24px;color:var(--cream)}
   .cbar i{font-size:13px;padding:0 10px}
   .mosaic .show-m{display:block}
 }
-@media (max-width:420px){.nav-cta{padding:10px 14px;font-size:13px}.mark{font-size:28px}}
+@media (max-width:420px){.nav-cta{padding:10px 14px;font-size:13px}.nav-links>a:not(.nav-cta){font-size:13px}.mark{font-size:28px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 .formulas-sec{padding-top:0}
 </style>
@@ -317,7 +320,7 @@ footer .mark{font-size:24px;color:var(--cream)}
 
 <nav><div class="wrap">
   <a class="mark" href="#top" aria-label="CORRA home">corra<i>.</i></a>
-  <a class="nav-cta" href="#join">Early access</a>
+  <div class="nav-links"><a href="/partners/">Partners</a><a class="nav-cta" href="#join">Early access</a></div>
 </div></nav>
 
 <!-- ============ HERO ============ -->
@@ -438,7 +441,7 @@ footer .mark{font-size:24px;color:var(--cream)}
     </div>
   </div>
 </section>
-<footer><div class="wrap"><span class="mark">corra</span><span>© 2026 CORRA · <a href="/privacy">Privacy policy</a></span></div><p class="foot-note wrap">*Planned protein per serving. Formulations and flavours will be confirmed at launch.</p></footer>
+<footer><div class="wrap"><span class="mark">corra</span><span>© 2026 CORRA · <a href="/partners/">Partners</a> · <a href="/privacy">Privacy policy</a></span></div><p class="foot-note wrap">*Planned protein per serving. Formulations and flavours will be confirmed at launch.</p></footer>
 
 <!-- ============ SUCCESS ============ -->
 <canvas id="boom" aria-hidden="true"></canvas>
