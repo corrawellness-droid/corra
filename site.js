@@ -15,7 +15,6 @@ addEventListener("scroll",()=>{tick||=requestAnimationFrame(spy)},{passive:true}
 
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),root=document.documentElement;
 const F={1:{n:"Follicular",g:25},2:{n:"Luteal",g:30}};
-const N=[["Protein", "", 25, 30, "g", 50, "Contributes to the growth and maintenance of muscle mass.", "Research has found average energy intake tends to be higher in the luteal phase, so Formula 02 is a bigger serving."], ["Iron", "bisglycinate", 15, 10, "mg", 14, "Contributes to normal red blood cell formation and the reduction of tiredness and fatigue.", "Periods are a route of iron loss, so Formula 01 carries more."], ["Vitamin C", "calcium ascorbate", 500, 300, "mg", 80, "Increases iron absorption and contributes to the reduction of tiredness and fatigue.", "Rises with iron in Formula 01, because it helps you absorb it."], ["Magnesium", "citrate", 75, 100, "mg", 375, "Contributes to normal psychological function, normal functioning of the nervous system, normal muscle function and the reduction of tiredness and fatigue.", "One of Formula 02’s two priorities."], ["Vitamin B6", "as P5P", 5, 10, "mg", 1.4, "Contributes to the regulation of hormonal activity and to normal psychological function.", "One of Formula 02’s two priorities."], ["Vitamin B12", "methylcobalamin", 25, 15, "µg", 2.5, "Contributes to normal red blood cell formation.", "Supports Formula 01’s focus on iron and red blood cells."], ["Chromium", "picolinate", 50, 100, "µg", 40, "Contributes to normal macronutrient metabolism and the maintenance of normal blood glucose levels.", "Rises alongside Formula 02’s larger protein serving."], ["Zinc", "citrate", 10, 12, "mg", 10, "Contributes to normal fertility and reproduction and the normal function of the immune system.", "Slightly higher in Formula 02."], ["Calcium", "citrate", 75, 100, "mg", 800, "", "FLAG"], ["Vitamin B3", "niacin", 15, 10, "mg", 16, "Contributes to normal energy-yielding metabolism and normal functioning of the nervous system.", "FLAG"], ["Vitamin B5", "pantothenic acid", 20, 25, "mg", 6, "Contributes to normal energy-yielding metabolism.", "FLAG"], ["Vitamin B1", "thiamine", 10, 10, "mg", 1.1, "Contributes to normal energy-yielding metabolism and normal functioning of the nervous system.", ""], ["Vitamin B2", "as R5P", 10, 10, "mg", 1.4, "Contributes to normal energy-yielding metabolism and normal functioning of the nervous system.", ""], ["Biotin", "", 0.5, 0.5, "mg", 0.05, "Contributes to normal energy-yielding metabolism and normal functioning of the nervous system.", ""], ["Folate", "", 400, 400, "µg", 200, "Contributes to normal blood formation and has a role in the process of cell division.", ""], ["Vitamin D3", "", 25, 25, "µg", 5, "", ""], ["Vitamin E", "", 20, 20, "mg", 12, "", ""], ["Copper", "bisglycinate", 2, 2, "mg", 1, "", ""], ["Iodine", "potassium iodide", 150, 150, "µg", 150, "Contributes to normal thyroid function.", ""], ["Manganese", "bisglycinate", 2, 2, "mg", 2, "", ""], ["Selenium", "yeast bound", 100, 100, "µg", 55, "Contributes to normal thyroid function.", ""]];
 
 /* ---------- one switch for the whole page: 1 Follicular, 2 Luteal ----------
    Tapping it floods the page with the new colour from where you tapped. Dragging the ring changes it quietly. */
@@ -51,7 +50,7 @@ sb.forEach((b,i)=>b.onclick=e=>setMode(i+1,e));
 
 /* ---------- pouches: tap one and what it's for bursts out as stickers you can tap or throw around ---------- */
 {const box=$("#split"),sd=$$(".side",box);let o=0;
- const line=(q,b)=>{$$(".stk",q).forEach(k=>k.classList.toggle("pick",k===b));$(".cq",q).textContent=b?b.dataset.c:"Tap a sticker to see what it does. That’s 8 of the 21 things inside."};
+ const line=(q,b)=>{$$(".stk",q).forEach(k=>k.classList.toggle("pick",k===b));$(".cq",q).textContent=b?b.dataset.c:"Protein plus 20 vitamins and minerals. Full ingredients coming soon."};
  const set=n=>{o=n;n?box.dataset.o=n:delete box.dataset.o;sd.forEach((q,i)=>{const on=i+1===n,W=box.clientWidth,H=box.clientHeight;q.classList.toggle("open",on);q.classList.toggle("shut",!!n&&!on);const b=$(".openit",q);b.setAttribute("aria-expanded",on);b.inert=!!n;[$(".stks",q),$(".cl8",q)].forEach(e=>e.inert=!on);line(q,null);
    $$(".stk",q).forEach(k=>{k.classList.remove("set");["--mx","--my"].forEach(v=>k.style.removeProperty(v));if(on){k.style.setProperty("--dx",(W/2-k.offsetLeft)+"px");k.style.setProperty("--dy",(H/2-k.offsetTop)+"px");setTimeout(()=>k.classList.add("set"),1500)}})});if(n){navigator.vibrate?.(20);setMode(n)}};
  sd.forEach((q,i)=>{$(".openit",q).onclick=()=>{set(i+1);const t=box.getBoundingClientRect().top;if(t<60||t>200)scrollBy({top:t-76,behavior:calm?"auto":"smooth"})};$(".other",q).onclick=()=>set(2-i);$(".shutit",q).onclick=()=>{set(0);$(".openit",q).focus({preventScroll:true})};
@@ -175,18 +174,16 @@ $$("[data-app]").forEach(el=>{const full=!!el.dataset.app,H=full?"h1":"h2",top=(
 
 
 /* ---------- what do you need it for ---------- */
-{const JOBS=[["Hormones", ["Vitamin B6"], "contributes to the regulation of hormonal activity."], ["Muscle", ["Protein"], "contributes to the growth and maintenance of muscle mass."], ["Energy", ["Magnesium", "Vitamin B1", "Vitamin B2", "Vitamin B3", "Vitamin B5", "Vitamin B6", "Vitamin B12"], "contributes to normal energy-yielding metabolism."], ["Focus", ["Iron", "Zinc"], "contributes to normal cognitive function."], ["Tiredness", ["Iron", "Vitamin C", "Magnesium"], "contributes to the reduction of tiredness and fatigue."], ["Immunity", ["Vitamin C", "Vitamin D3", "Zinc"], "contributes to the normal function of the immune system."], ["Blood", ["Iron", "Vitamin B12"], "contributes to normal red blood cell formation."]],jb=$$(".jobs button"),alts=$("#alts"),fmt=v=>String(Math.round(v*10)/10);let j=0,k=0,raf,shown=0;
- const draw=()=>{const[,ns,claim]=JOBS[j],n=N.find(q=>q[0]===ns[k]),a=n[1+mode],o=n[4-mode],mx=Math.max(a,o)*1.18;press(jb,jb[j]);
-  alts.innerHTML=ns.length>1?ns.map((q,i)=>`<button type="button" aria-pressed="${i===k}">${q}</button>`).join(""):"";$$("button",alts).forEach((b,i)=>b.onclick=()=>{k=i;draw();$$("button",alts)[i].focus({preventScroll:true})});
-  $("#nU").textContent=n[4];$("#nN").textContent=n[0];$("#nO").textContent=a===o?"Same in both":`${fmt(o)}${n[4]} in ${F[3-mode].n}`;$("#nC").textContent=n[0]+" "+claim;
-  $("#g1").style.setProperty("--d",n[2]/mx*100);$("#g2").style.setProperty("--d",n[3]/mx*100);
-  cancelAnimationFrame(raf);const from=shown,t0=performance.now(),out=$("#nV");if(calm){shown=a;out.textContent=fmt(a);return}(function f(t){const q=clamp((t-t0)/480,0,1);shown=from+(a-from)*(1-Math.pow(1-q,3));out.textContent=q<1?Math.round(shown):fmt(a);if(q<1)raf=requestAnimationFrame(f)})(t0)};
- jb.forEach((b,i)=>b.onclick=()=>{j=i;k=0;draw()});onMode.push(draw);draw()}
+/* temporary: ingredients are not announced yet, so only protein shows a figure */
+{const jb=$$(".jobs button");let j=0;
+ const draw=()=>{const b=jb[j],p=b.textContent==="Muscle";press(jb,b);
+  $("#nV").textContent=p?F[mode].g:"Soon";$("#nU").textContent=p?"g":"";$("#nN").textContent=p?"Protein":b.textContent;$("#nO").textContent=p?`${F[3-mode].g}g in ${F[3-mode].n}`:"Ingredients coming soon";
+  $("#nC").textContent=p?"Protein contributes to the growth and maintenance of muscle mass.":"Coming soon. We’ll share what’s inside when it’s ready.";
+  [1,2].forEach(n=>$("#g"+n).style.setProperty("--d",p?F[n].g/35.4*100:0))};
+ jb.forEach((b,i)=>b.onclick=()=>{j=i;draw()});onMode.push(draw);draw()}
 
 /* ---------- every nutrient ---------- */
-{const amt=v=>String(Math.round(v*10)/10),nv=(n,v)=>n[0]==="Protein"?"":Math.round(v/n[5]*100)+"%";
- $("#all").innerHTML=N.map(n=>`<div class="cr${n[2]!==n[3]?" chg":""}"><span>${n[0]}${n[1]?`<small>${n[1]}</small>`:""}</span><b>${amt(n[2])}${n[4]}<small>${nv(n,n[2])}</small></b><b>${amt(n[3])}${n[4]}<small>${nv(n,n[3])}</small></b><p>${n[6]}</p></div>`).join("");
- $("#only").onchange=e=>$$(".cr:not(.chg)").forEach(r=>r.hidden=e.target.checked)}
+$("#all").innerHTML=[["Protein","25g","30g"],["Vitamins","Soon","Soon"],["Minerals","Soon","Soon"]].map(n=>`<div class="cr chg"><span>${n[0]}</span><b>${n[1]}</b><b>${n[2]}</b></div>`).join("");
 
 /* ---------- people ---------- */
 {const nb=$$(".faces button"),bi=$$(".bio");nb.forEach((b,i)=>b.onclick=()=>{press(nb,b);bi.forEach((p,k)=>p.hidden=k!==i)})}
