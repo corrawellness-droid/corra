@@ -50,7 +50,7 @@ sb.forEach((b,i)=>b.onclick=e=>setMode(i+1,e));
 
 /* ---------- pouches: tap one and what it's for bursts out as stickers you can tap or throw around ---------- */
 {const box=$("#split"),sd=$$(".side",box);let o=0;
- const line=(q,b)=>{$$(".stk",q).forEach(k=>k.classList.toggle("pick",k===b));$(".cq",q).textContent=b?b.dataset.c:"Protein plus 20 vitamins and minerals. Full ingredients coming soon."};
+ const line=(q,b)=>{$$(".stk",q).forEach(k=>k.classList.toggle("pick",k===b));$(".cq",q).textContent=b?b.dataset.c:"Protein plus 20 vitamins and minerals. Ingredient reveal coming soon."};
  const set=n=>{o=n;n?box.dataset.o=n:delete box.dataset.o;sd.forEach((q,i)=>{const on=i+1===n,W=box.clientWidth,H=box.clientHeight;q.classList.toggle("open",on);q.classList.toggle("shut",!!n&&!on);const b=$(".openit",q);b.setAttribute("aria-expanded",on);b.inert=!!n;[$(".stks",q),$(".cl8",q)].forEach(e=>e.inert=!on);line(q,null);
    $$(".stk",q).forEach(k=>{k.classList.remove("set");["--mx","--my"].forEach(v=>k.style.removeProperty(v));if(on){k.style.setProperty("--dx",(W/2-k.offsetLeft)+"px");k.style.setProperty("--dy",(H/2-k.offsetTop)+"px");setTimeout(()=>k.classList.add("set"),1500)}})});if(n){navigator.vibrate?.(20);setMode(n)}};
  sd.forEach((q,i)=>{$(".openit",q).onclick=()=>{set(i+1);const t=box.getBoundingClientRect().top;if(t<60||t>200)scrollBy({top:t-76,behavior:calm?"auto":"smooth"})};$(".other",q).onclick=()=>set(2-i);$(".shutit",q).onclick=()=>{set(0);$(".openit",q).focus({preventScroll:true})};
@@ -177,8 +177,8 @@ $$("[data-app]").forEach(el=>{const full=!!el.dataset.app,H=full?"h1":"h2",top=(
 /* temporary: ingredients are not announced yet, so only protein shows a figure */
 {const jb=$$(".jobs button");let j=0;
  const draw=()=>{const b=jb[j],p=b.textContent==="Muscle";press(jb,b);
-  $("#nV").textContent=p?F[mode].g:"Soon";$("#nU").textContent=p?"g":"";$("#nN").textContent=p?"Protein":b.textContent;$("#nO").textContent=p?`${F[3-mode].g}g in ${F[3-mode].n}`:"Ingredients coming soon";
-  $("#nC").textContent=p?"Protein contributes to the growth and maintenance of muscle mass.":"Coming soon. We’ll share what’s inside when it’s ready.";
+  $("#nV").textContent=p?F[mode].g:"Soon";$("#nU").textContent=p?"g":"";$("#nN").textContent=p?"Protein":b.textContent;$("#nO").textContent=p?`${F[3-mode].g}g in ${F[3-mode].n}`:"Reveal coming soon";
+  $("#nC").textContent=p?"Protein contributes to the growth and maintenance of muscle mass.":"Ingredient reveal coming soon.";
   [1,2].forEach(n=>$("#g"+n).style.setProperty("--d",p?F[n].g/35.4*100:0))};
  jb.forEach((b,i)=>b.onclick=()=>{j=i;draw()});onMode.push(draw);draw()}
 
